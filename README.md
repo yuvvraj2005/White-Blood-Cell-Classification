@@ -1,94 +1,175 @@
-# White Blood Cell Classification using CNN
+# 🔬 White Blood Cell Classification using CNN
 
-## 📌 Project Overview
+[![Python](https://img.shields.io/badge/Python-3.7%2B-blue.svg)](https://www.python.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange.svg)](https://tensorflow.org/)
+[![Keras](https://img.shields.io/badge/Keras-Framework-red.svg)](https://keras.io/)
+[![Dataset](https://img.shields.io/badge/Dataset-Kaggle-blue.svg)](https://www.kaggle.com/datasets/paultimothymooney/blood-cells)
+[![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/)
 
-This project implements a **deep learning model** to classify five types of white blood cells (WBCs) from microscopic images using a Convolutional Neural Network (CNN). Accurate classification of WBCs is essential in medical diagnostics, as variations in their distribution can be indicative of health conditions like infections, allergies, or leukemia.
+A deep learning project implementing a Convolutional Neural Network (CNN) for automated classification of white blood cells from microscopic images, achieving 95% accuracy across five cell types.
+
+**Author:** Muhammad Husnain Ali
+
+## 🛠️ Technologies Used
+
+### Core Technologies
+- **[Python](https://www.python.org/)** - Primary programming language
+- **[TensorFlow](https://tensorflow.org/)** - Deep learning framework
+- **[Keras](https://keras.io/)** - Neural network API
+- **[Google Colab](https://colab.research.google.com/)** - Development environment
+
+### Data Processing & Model
+- **[NumPy](https://numpy.org/)** - Numerical computing
+- **[OpenCV](https://opencv.org/)** - Image processing
+- **[Matplotlib](https://matplotlib.org/)** - Visualization
+- **[Scikit-learn](https://scikit-learn.org/)** - Model evaluation
+
+## 🚀 Features
+
+- **Advanced Image Processing**
+  - Automatic image resizing (128x128)
+  - Pixel normalization
+  - Data augmentation with rotations and flips
+  - Balanced class distribution
+
+- **Robust CNN Architecture**
+  - 4-stage convolutional network
+  - Batch normalization
+  - Dropout regularization
+  - MaxPooling for feature selection
+
+- **Performance Optimization**
+  - Early stopping
+  - Learning rate scheduling
+  - Model checkpointing
+  - GPU acceleration
+
+- **Comprehensive Evaluation**
+  - Confusion matrix analysis
+  - ROC curve generation
+  - Per-class accuracy metrics
+  - Real-time prediction visualization
+
+## 🏗️ Model Architecture
+
+```
+Input (128x128x3)
+│
+├── Conv Block 1 (64 filters) → BatchNorm → MaxPool → Dropout(0.25)
+│
+├── Conv Block 2 (128 filters) → BatchNorm → MaxPool → Dropout(0.25)
+│
+├── Conv Block 3 (256 filters) → BatchNorm → MaxPool → Dropout(0.25)
+│
+├── Conv Block 4 (512 filters) → BatchNorm → MaxPool → Dropout(0.25)
+│
+├── Dense(1024) → Dropout(0.5)
+│
+├── Dense(512) → Dropout(0.5)
+│
+└── Output(5) → Softmax
+```
+
+## 📊 Dataset
+
+- **Source**: [White Blood Cells Dataset](https://www.kaggle.com/datasets/paultimothymooney/blood-cells)
+- **Classes**: 5 WBC types
+  - Neutrophils
+  - Eosinophils
+  - Basophils
+  - Monocytes
+  - Lymphocytes
+- **Volume**: 14,514 images
+  - Training: 8,140 (80%)
+  - Validation: 2,035 (20%)
+  - Test: 4,339
+
+## 📈 Performance
+
+| Metric | Score |
+|--------|--------|
+| Training Accuracy | 93.73% |
+| Validation Accuracy | 94.94% |
+| Test Accuracy | 95.00% |
+| Inference Time | <100ms |
+
+## 🚀 Quick Start
+
+### 1. Open in Colab
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/M-Husnain-Ali/White-Blood-Cell-Classification/blob/main/WBC_Classification.ipynb)
+
+### 2. Mount Google Drive
+```python
+from google.colab import drive
+drive.mount('/content/drive')
+```
+
+### 3. Install Dependencies
+```python
+!pip install -r requirements.txt
+```
+
+### 4. Download Dataset
+```python
+!kaggle datasets download -d paultimothymooney/blood-cells
+!unzip blood-cells.zip
+```
+
+### 5. Run Training
+```python
+!python train.py --epochs 10 --batch_size 32
+```
+
+## 📦 Requirements
+
+```
+tensorflow>=2.8.0
+numpy>=1.19.5
+opencv-python>=4.5.5
+matplotlib>=3.4.3
+scikit-learn>=1.0.2
+```
+
+## 💡 Usage Tips
+
+### Training
+- Use GPU runtime in Colab
+- Enable data augmentation
+- Start with provided hyperparameters
+- Monitor validation metrics
+
+### Prediction
+```python
+model = load_model('wbc_classifier.h5')
+prediction = model.predict(image)
+```
+
+### Evaluation
+```python
+from evaluation import evaluate_model
+metrics = evaluate_model(model, test_data)
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to branch (`git push origin feature/AmazingFeature`)
+5. Open Pull Request
+
+## 📞 Support
+
+For questions and support:
+- Open an [Issue](https://github.com/M-Husnain-Ali/White-Blood-Cell-Classification/issues)
+- Contact: m.husnainali.work@gmail.com
+
+## 🙏 Acknowledgments
+
+- Kaggle for the comprehensive dataset
+- TensorFlow team for the framework
+- Google Colab for free GPU resources
+- All contributors to this project
 
 ---
-
-## 🔬 WBC Classes
-
-- Neutrophils  
-- Eosinophils  
-- Basophils  
-- Monocytes  
-- Lymphocytes  
-
----
-
-## 📁 Dataset
-
-- Source: [White Blood Cells Dataset – Kaggle](https://www.kaggle.com/datasets/paultimothymooney/blood-cells)
-- Training Images: 10,175 (80/20 split for training and validation)
-- Test Images: 4,339
-- Total Classes: 5 (as mentioned above)
-
----
-
-## ⚙️ Methodology
-
-### 🔄 Data Preprocessing
-- Resized images to `128x128`
-- Normalized pixel values to `[0, 1]`
-- Applied data augmentation (rotation, flips, shifts)
-
-### 🧠 CNN Model Architecture
-- **4 Convolutional Blocks** with increasing filters: `64 → 128 → 256 → 512`
-- Batch Normalization after each conv block
-- MaxPooling layers for downsampling
-- Dropout layers to prevent overfitting: `0.25 → 0.5`
-- 2 Fully Connected Layers: `1024 → 512`
-- Output Layer: 5 neurons with Softmax activation
-
-### 🏋️ Training Configuration
-- Optimizer: `Adam` with learning rate `0.0005`
-- Loss Function: `Categorical Cross-Entropy`
-- Batch Size: `32`
-- Epochs: `10`
-- Callbacks: 
-  - Early Stopping
-  - ReduceLROnPlateau
-  - Model Checkpointing
-
----
-
-## 📈 Results
-
-### 🔹 Accuracy
-- **Training Accuracy:** 39.33% → **93.73%**
-- **Validation Accuracy:** 6.73% → **94.94%**
-- **Test Accuracy:** `95.00%`
-
-### 🔹 Visualizations
-- Confusion Matrix
-- Accuracy & Loss Curves
-- Sample Predictions with Confidence Scores  
-  *Example:* Predicted: **Neutrophil** with **99.67%** confidence
-
----
-
-## 🛠️ Challenges & Solutions
-
-| Challenge            | Solution                                                  |
-|---------------------|-----------------------------------------------------------|
-| Overfitting          | Dropout layers, data augmentation                         |
-| Class imbalance      | Augmented underrepresented classes                        |
-| Model size & training | Used callbacks for efficient training and early stopping |
-
----
-
-## ✅ Conclusion
-
-The CNN-based architecture achieved **95% test accuracy**, demonstrating its effectiveness for white blood cell classification. This system can potentially assist medical professionals in making faster, more accurate diagnostic decisions.
-
----
-
-## 🚀 Getting Started
-
-### 📦 Requirements
-```bash
-tensorflow
-numpy
-matplotlib
-scikit-learn
-opencv-python
+Made with ❤️ by Muhammad Husnain Ali

@@ -96,7 +96,7 @@ Input (128x128x3)
 ## 🚀 Quick Start
 
 ### 1. Open in Colab
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/M-Husnain-Ali/White-Blood-Cell-Classification/blob/main/WBC_Classification.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/M-Husnain-Ali/White-Blood-Cell-Classification/WBC_Classification.ipynb)
 
 ### 2. Mount Google Drive
 ```python

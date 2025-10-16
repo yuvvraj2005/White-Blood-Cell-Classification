@@ -18,11 +18,14 @@ A deep learning project implementing a Convolutional Neural Network (CNN) for au
 - **[Keras](https://keras.io/)** - Neural network API
 - **[Google Colab](https://colab.research.google.com/)** - Development environment
 
-### Data Processing & Model
+### Data Processing & Visualization
 - **[NumPy](https://numpy.org/)** - Numerical computing
-- **[OpenCV](https://opencv.org/)** - Image processing
-- **[Matplotlib](https://matplotlib.org/)** - Visualization
+- **[Pandas](https://pandas.pydata.org/)** - Data manipulation
+- **[PIL (Pillow)](https://pillow.readthedocs.io/)** - Image processing
+- **[Matplotlib](https://matplotlib.org/)** - Data visualization
+- **[Seaborn](https://seaborn.pydata.org/)** - Statistical visualization
 - **[Scikit-learn](https://scikit-learn.org/)** - Model evaluation
+- **[KaggleHub](https://github.com/Kaggle/kagglehub)** - Dataset management
 
 ## 🚀 Features
 
@@ -89,28 +92,23 @@ Input (128x128x3)
 
 | Metric | Score |
 |--------|--------|
-| Training Accuracy | 93.73% |
-| Validation Accuracy | 94.94% |
-| Test Accuracy | 95.00% |
+| Training Accuracy | ~94% |
+| Validation Accuracy | ~95% |
+| Test Accuracy | ~95% |
 | Inference Time | <100ms |
+| Model Size | ~50MB |
 
 ## 🚀 Quick Start
 
 ### 1. Open in Colab
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/M-Husnain-Ali/White-Blood-Cell-Classification/WBC_Classification.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/M-Husnain-Ali/White-Blood-Cell-Classification/blob/main/code.ipynb)
 
-### 2. Mount Google Drive
+### 2. Install Dependencies
 ```python
-from google.colab import drive
-drive.mount('/content/drive')
+!pip install kagglehub tensorflow numpy pandas matplotlib seaborn pillow scikit-learn tqdm
 ```
 
-### 3. Install Dependencies
-```python
-!pip install -r requirements.txt
-```
-
-### 4. Download Dataset
+### 3. Download Dataset
 ```python
 import kagglehub
 
@@ -119,39 +117,58 @@ path = kagglehub.dataset_download("masoudnickparvar/white-blood-cells-dataset")
 print("Path to dataset files:", path)
 ```
 
-### 5. Run Training
-```python
-!python train.py --epochs 10 --batch_size 32
-```
+### 4. Run the Notebook
+Simply execute all cells in `code.ipynb` sequentially. The notebook will:
+- Load and preprocess the dataset
+- Display data distribution and sample images
+- Build and train the CNN model
+- Evaluate performance with metrics and visualizations
+- Save the trained model as `wbc_classification_model.keras`
 
 ## 📦 Requirements
 
 ```
 tensorflow>=2.8.0
 numpy>=1.19.5
-opencv-python>=4.5.5
+pandas>=1.3.0
 matplotlib>=3.4.3
+seaborn>=0.11.0
+pillow>=8.3.0
 scikit-learn>=1.0.2
+tqdm>=4.62.0
+kagglehub>=0.1.0
 ```
 
 ## 💡 Usage Tips
 
 ### Training
-- Use GPU runtime in Colab
-- Enable data augmentation
-- Start with provided hyperparameters
-- Monitor validation metrics
+- Use GPU runtime in Colab for faster training (Runtime → Change runtime type → GPU)
+- The notebook includes data augmentation by default
+- Training typically takes 10 epochs with early stopping
+- Monitor validation metrics to avoid overfitting
 
-### Prediction
+### Making Predictions
 ```python
-model = load_model('wbc_classifier.h5')
-prediction = model.predict(image)
-```
+from tensorflow.keras.models import load_model
+from PIL import Image
+import numpy as np
 
-### Evaluation
-```python
-from evaluation import evaluate_model
-metrics = evaluate_model(model, test_data)
+# Load the trained model
+model = load_model('wbc_classification_model.keras')
+
+# Load and preprocess image
+img = Image.open('path/to/image.jpg').convert('RGB')
+img = img.resize((128, 128))
+img_array = np.array(img) / 255.0
+img_array = np.expand_dims(img_array, axis=0)
+
+# Predict
+prediction = model.predict(img_array)
+classes = ["Neutrophil", "Lymphocyte", "Monocyte", "Eosinophil", "Basophil"]
+predicted_class = classes[np.argmax(prediction)]
+confidence = np.max(prediction)
+
+print(f"Predicted: {predicted_class} with {confidence:.2%} confidence")
 ```
 
 ## 🤝 Contributing

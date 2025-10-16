@@ -3,7 +3,7 @@
 [![Python](https://img.shields.io/badge/Python-3.7%2B-blue.svg)](https://www.python.org/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange.svg)](https://tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-Framework-red.svg)](https://keras.io/)
-[![Dataset](https://img.shields.io/badge/Dataset-Kaggle-blue.svg)](https://www.kaggle.com/datasets/paultimothymooney/blood-cells)
+[![Dataset](https://img.shields.io/badge/Dataset-Kaggle-blue.svg)](https://www.kaggle.com/datasets/masoudnickparvar/white-blood-cells-dataset)
 [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/)
 
 A deep learning project implementing a Convolutional Neural Network (CNN) for automated classification of white blood cells from microscopic images, achieving 95% accuracy across five cell types.
@@ -72,17 +72,18 @@ Input (128x128x3)
 
 ## 📊 Dataset
 
-- **Source**: [White Blood Cells Dataset](https://www.kaggle.com/datasets/paultimothymooney/blood-cells)
+- **Source**: [White Blood Cells Dataset](https://www.kaggle.com/datasets/masoudnickparvar/white-blood-cells-dataset)
 - **Classes**: 5 WBC types
-  - Neutrophils
-  - Eosinophils
-  - Basophils
-  - Monocytes
-  - Lymphocytes
+  - Neutrophils (6,231 training images)
+  - Lymphocytes (2,427 training images)
+  - Monocytes (561 training images)
+  - Eosinophils (744 training images)
+  - Basophils (212 training images)
 - **Volume**: 14,514 images
-  - Training: 8,140 (80%)
-  - Validation: 2,035 (20%)
-  - Test: 4,339
+  - Training: 10,175 total
+    - Training split: 8,140 (80%)
+    - Validation split: 2,035 (20%)
+  - Test: 4,339 (Test-A)
 
 ## 📈 Performance
 
@@ -111,8 +112,11 @@ drive.mount('/content/drive')
 
 ### 4. Download Dataset
 ```python
-!kaggle datasets download -d paultimothymooney/blood-cells
-!unzip blood-cells.zip
+import kagglehub
+
+# Download latest version
+path = kagglehub.dataset_download("masoudnickparvar/white-blood-cells-dataset")
+print("Path to dataset files:", path)
 ```
 
 ### 5. Run Training

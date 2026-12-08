@@ -1,0 +1,9 @@
+tensorflow[and-cuda]==2.22.0
+numpy
+pandas
+matplotlib
+seaborn
+pillow
+scikit-learn
+tqdm
+kagglehub
